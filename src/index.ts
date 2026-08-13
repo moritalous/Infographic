@@ -55,7 +55,13 @@ export { Infographic } from './runtime';
 export { parseSyntax } from './syntax';
 export { getTemplate, getTemplates, registerTemplate } from './templates';
 export { getTheme, getThemes, registerTheme } from './themes';
-export { parseSVG, setFontExtendFactor } from './utils';
+export {
+  disableNetwork,
+  getNetworkOptions,
+  parseSVG,
+  setFontExtendFactor,
+  setNetworkOptions,
+} from './utils';
 export { VERSION } from './version';
 
 export type {
@@ -115,6 +121,7 @@ export type {
   StylizeConfig,
 } from './renderer';
 export type { SyntaxError, SyntaxParseResult } from './syntax';
+export type { NetworkOptions } from './utils';
 export type { ParsedTemplateOptions, TemplateOptions } from './templates';
 export type { ThemeColors, ThemeConfig, ThemeSeed } from './themes';
 export type {

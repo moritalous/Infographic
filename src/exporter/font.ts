@@ -4,6 +4,7 @@ import {
   createElement,
   decodeFontFamily,
   fetchWithCache,
+  getNetworkOptions,
   join,
   normalizeFontWeightName,
   splitFontFamily,
@@ -19,6 +20,8 @@ interface FontFaceAttributes {
 }
 
 export async function embedFonts(svg: SVGSVGElement, embedResources = true) {
+  if (!getNetworkOptions().fonts) return;
+
   // 1. 收集使用到的 font-family
   const usedFonts = collectUsedFonts(svg);
   if (usedFonts.size === 0) return;

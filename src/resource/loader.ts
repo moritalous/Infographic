@@ -1,5 +1,5 @@
 import type { ItemDatum } from '../types';
-import { getOrCreateDefs } from '../utils';
+import { getNetworkOptions, getOrCreateDefs } from '../utils';
 import { getSvgLoadPromise, trackSvgLoadPromise } from './load-tracker';
 import {
   loadImageBase64Resource,
@@ -47,6 +47,8 @@ async function getResource(
   }
 
   if (resource) return resource;
+
+  if (!getNetworkOptions().fallback) return null;
 
   return await loadSearchResource(getFallbackQuery(cfg, scene, datum), format);
 }

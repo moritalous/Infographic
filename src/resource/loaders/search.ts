@@ -1,5 +1,5 @@
 import { ICON_SERVICE_URL } from '../../constants';
-import { fetchWithCache } from '../../utils';
+import { fetchWithCache, getNetworkOptions } from '../../utils';
 import { loadImageBase64Resource } from './image';
 import { loadRemoteResource } from './remote';
 import { loadSVGResource } from './svg';
@@ -30,6 +30,7 @@ function looksLikeSVG(resource: string): boolean {
 
 export async function loadSearchResource(query: string, format?: string) {
   if (!query) return null;
+  if (!getNetworkOptions().search) return null;
   const result = await queryIcon(query);
   if (!result) return null;
 
